@@ -223,84 +223,563 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      {/* How to Apply Section */}
+      {/* Online Application Form */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
               <SectionLabel className="mb-4 justify-center">
-                APPLICATION PROCESS
+                APPLY NOW
               </SectionLabel>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                How to Apply
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Online Admission Application
               </h2>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Complete the form below to begin the admission process. Our
+                admissions team will review your application and contact you
+                within 3-5 business days.
+              </p>
             </div>
 
-            {/* Important Notice Card */}
-            <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-6 md:p-8 mb-12">
+            {/* Application Form */}
+            <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <form className="p-8 md:p-10 space-y-10">
+                {/* Student Information Section */}
+                <div>
+                  <h3 className="text-2xl font-bold text-[#0A2463] mb-6 pb-3 border-b-2 border-amber-500">
+                    Student Information
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="studentFirstName"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        First Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="studentFirstName"
+                        name="studentFirstName"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter first name"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="studentLastName"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Last Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="studentLastName"
+                        name="studentLastName"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter last name"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="studentOtherNames"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Other Names
+                      </label>
+                      <input
+                        type="text"
+                        id="studentOtherNames"
+                        name="studentOtherNames"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter other names"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="dateOfBirth"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Date of Birth <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="dateOfBirth"
+                        name="dateOfBirth"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="gender"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Gender <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="gender"
+                        name="gender"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      >
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="stateOfOrigin"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        State of Origin <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="stateOfOrigin"
+                        name="stateOfOrigin"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter state of origin"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label
+                        htmlFor="homeAddress"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Home Address <span className="text-red-500">*</span>
+                      </label>
+                      <textarea
+                        id="homeAddress"
+                        name="homeAddress"
+                        required
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                        placeholder="Enter complete home address"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Programme Selection Section */}
+                <div>
+                  <h3 className="text-2xl font-bold text-[#0A2463] mb-6 pb-3 border-b-2 border-amber-500">
+                    Programme Selection
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="programme"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Academic Programme <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="programme"
+                        name="programme"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      >
+                        <option value="">Select programme</option>
+                        <option value="jss1">Junior Secondary School (JSS 1)</option>
+                        <option value="jss2">Junior Secondary School (JSS 2)</option>
+                        <option value="jss3">Junior Secondary School (JSS 3)</option>
+                        <option value="sss1">Senior Secondary School (SSS 1)</option>
+                        <option value="sss2">Senior Secondary School (SSS 2)</option>
+                        <option value="sss3">Senior Secondary School (SSS 3)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="programmeType"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Programme Type <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="programmeType"
+                        name="programmeType"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      >
+                        <option value="">Select type</option>
+                        <option value="day">Day School</option>
+                        <option value="boarding">Boarding School</option>
+                      </select>
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label
+                        htmlFor="previousSchool"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Previous School Attended
+                      </label>
+                      <input
+                        type="text"
+                        id="previousSchool"
+                        name="previousSchool"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter name of previous school (if applicable)"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Parent/Guardian Information Section */}
+                <div>
+                  <h3 className="text-2xl font-bold text-[#0A2463] mb-6 pb-3 border-b-2 border-amber-500">
+                    Parent/Guardian Information
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="parentTitle"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Title <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="parentTitle"
+                        name="parentTitle"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      >
+                        <option value="">Select title</option>
+                        <option value="mr">Mr.</option>
+                        <option value="mrs">Mrs.</option>
+                        <option value="ms">Ms.</option>
+                        <option value="dr">Dr.</option>
+                        <option value="prof">Prof.</option>
+                        <option value="chief">Chief</option>
+                        <option value="engr">Engr.</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="parentFullName"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="parentFullName"
+                        name="parentFullName"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter full name"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="relationship"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Relationship to Student{" "}
+                        <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="relationship"
+                        name="relationship"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      >
+                        <option value="">Select relationship</option>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="guardian">Guardian</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="parentPhone"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Phone Number <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="parentPhone"
+                        name="parentPhone"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="+234 XXX XXX XXXX"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="parentEmail"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Email Address <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        id="parentEmail"
+                        name="parentEmail"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="email@example.com"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="parentOccupation"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Occupation <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="parentOccupation"
+                        name="parentOccupation"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter occupation"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label
+                        htmlFor="parentAddress"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Contact Address <span className="text-red-500">*</span>
+                      </label>
+                      <textarea
+                        id="parentAddress"
+                        name="parentAddress"
+                        required
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                        placeholder="Enter complete contact address"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Emergency Contact Section */}
+                <div>
+                  <h3 className="text-2xl font-bold text-[#0A2463] mb-6 pb-3 border-b-2 border-amber-500">
+                    Emergency Contact (Alternative Contact)
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="emergencyName"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="emergencyName"
+                        name="emergencyName"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="Enter full name"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="emergencyPhone"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Phone Number <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="emergencyPhone"
+                        name="emergencyPhone"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="+234 XXX XXX XXXX"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label
+                        htmlFor="emergencyRelationship"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Relationship to Student{" "}
+                        <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="emergencyRelationship"
+                        name="emergencyRelationship"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        placeholder="e.g., Uncle, Aunt, Family Friend"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Additional Information Section */}
+                <div>
+                  <h3 className="text-2xl font-bold text-[#0A2463] mb-6 pb-3 border-b-2 border-amber-500">
+                    Additional Information
+                  </h3>
+                  <div className="space-y-6">
+                    <div>
+                      <label
+                        htmlFor="medicalConditions"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Medical Conditions / Allergies (if any)
+                      </label>
+                      <textarea
+                        id="medicalConditions"
+                        name="medicalConditions"
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                        placeholder="Please list any medical conditions, allergies, or special needs"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="howDidYouHear"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        How did you hear about us?
+                      </label>
+                      <select
+                        id="howDidYouHear"
+                        name="howDidYouHear"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      >
+                        <option value="">Select option</option>
+                        <option value="friend">Friend/Family Referral</option>
+                        <option value="social-media">Social Media</option>
+                        <option value="website">School Website</option>
+                        <option value="flyer">Flyer/Poster</option>
+                        <option value="drive-by">Drove/Walked By</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="additionalComments"
+                        className="block text-sm font-semibold text-gray-700 mb-2"
+                      >
+                        Additional Comments or Questions
+                      </label>
+                      <textarea
+                        id="additionalComments"
+                        name="additionalComments"
+                        rows={4}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                        placeholder="Any additional information you'd like to share..."
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Declaration Section */}
+                <div className="bg-gray-50 rounded-xl p-6 md:p-8">
+                  <h3 className="text-xl font-bold text-[#0A2463] mb-4">
+                    Declaration
+                  </h3>
+                  <div className="space-y-4">
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="declaration"
+                        required
+                        className="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                      />
+                      <span className="text-sm text-gray-700 leading-relaxed">
+                        I hereby declare that the information provided in this
+                        application form is true and accurate to the best of my
+                        knowledge. I understand that any false information may
+                        lead to the cancellation of this application.
+                      </span>
+                    </label>
+
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="termsAcceptance"
+                        required
+                        className="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                      />
+                      <span className="text-sm text-gray-700 leading-relaxed">
+                        I agree to abide by the school&apos;s rules and regulations
+                        and understand that admission is subject to availability
+                        and successful completion of the admission process.
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Submit Button */}
+                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center px-10 py-4 text-lg font-semibold rounded-lg bg-[#0A2463] hover:bg-[#0A2463]/90 text-white transition-all shadow-lg hover:shadow-xl"
+                  >
+                    Submit Application
+                  </button>
+                  <button
+                    type="reset"
+                    className="inline-flex items-center justify-center px-10 py-4 text-lg font-semibold rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-800 transition-all"
+                  >
+                    Clear Form
+                  </button>
+                </div>
+
+                {/* Help Text */}
+                <p className="text-sm text-gray-600 text-center leading-relaxed">
+                  <span className="text-red-500">*</span> Required fields. If
+                  you need assistance completing this form, please contact us at{" "}
+                  <a
+                    href={`tel:${CONTACT.phones[0].replace(/\s/g, "")}`}
+                    className="text-blue-600 hover:text-blue-700 font-medium"
+                  >
+                    {CONTACT.phones[0]}
+                  </a>
+                </p>
+              </form>
+            </div>
+
+            {/* Alternative Application Notice */}
+            <div className="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
-                  <AlertCircle className="h-8 w-8 text-amber-600" />
+                  <AlertCircle className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-[#0A2463] mb-3">
-                    Entrance Application Form
-                  </h3>
-                  <p className="text-gray-800 leading-relaxed text-lg">
-                    The entrance application form is available physically at the
-                    school&apos;s administrative office. Parents and guardians
-                    are welcome to visit the school during working hours to
-                    obtain and submit the entrance form.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Application Steps */}
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-[#0A2463] text-white rounded-full flex items-center justify-center font-bold">
-                  1
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-bold text-[#0A2463] mb-2">
-                    Visit the School
+                  <h4 className="font-bold text-gray-900 mb-2">
+                    Physical Application Available
                   </h4>
                   <p className="text-gray-700 leading-relaxed">
-                    Schedule a visit to our administrative office during working
-                    hours to collect the entrance application form and learn
-                    more about our programmes.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-[#0A2463] text-white rounded-full flex items-center justify-center font-bold">
-                  2
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-bold text-[#0A2463] mb-2">
-                    Complete the Application Form
-                  </h4>
-                  <p className="text-gray-700 leading-relaxed">
-                    Fill out the application form carefully with accurate
-                    information about your child and family details.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-[#0A2463] text-white rounded-full flex items-center justify-center font-bold">
-                  3
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-bold text-[#0A2463] mb-2">
-                    Submit Your Application
-                  </h4>
-                  <p className="text-gray-700 leading-relaxed">
-                    Return the completed form to the administrative office along
-                    with any required documents. Our admissions team will review
-                    your application and contact you with next steps.
+                    If you prefer to apply in person, you can visit our
+                    administrative office to collect and submit a physical
+                    application form. We&apos;re open during school hours Monday to
+                    Friday.
                   </p>
                 </div>
               </div>
