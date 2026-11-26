@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   },
   description:
     "Mhastar Probity College is a co-educational private secondary school in Sango Ota, Ogun State, Nigeria, committed to academic excellence and moral development in a serene learning environment.",
+  icons: {
+    icon: "/images/mp-logo.webp",
+    shortcut: "/images/mp-logo.webp",
+    apple: "/images/mp-logo.webp",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
