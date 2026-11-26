@@ -223,6 +223,195 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {/* Google Maps & Contact Form Section */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+            
+            {/* Contact Form */}
+            <div>
+              <div className="mb-8">
+                <SectionLabel className="mb-4">SEND US A MESSAGE</SectionLabel>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                  Contact Form
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Fill out the form below and we&apos;ll get back to you as soon as possible.
+                </p>
+              </div>
+
+              <form className="space-y-6">
+                {/* Name Fields */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="firstName" className="block text-sm font-semibold text-gray-900 mb-2">
+                      First Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A2463] focus:border-transparent transition-colors"
+                      placeholder="John"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lastName" className="block text-sm font-semibold text-gray-900 mb-2">
+                      Last Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A2463] focus:border-transparent transition-colors"
+                      placeholder="Doe"
+                    />
+                  </div>
+                </div>
+
+                {/* Email & Phone */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
+                      Email Address <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A2463] focus:border-transparent transition-colors"
+                      placeholder="john.doe@example.com"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-semibold text-gray-900 mb-2">
+                      Phone Number <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A2463] focus:border-transparent transition-colors"
+                      placeholder="+234 XXX XXX XXXX"
+                    />
+                  </div>
+                </div>
+
+                {/* Subject */}
+                <div>
+                  <label htmlFor="subject" className="block text-sm font-semibold text-gray-900 mb-2">
+                    Subject <span className="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="subject"
+                    name="subject"
+                    required
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A2463] focus:border-transparent transition-colors"
+                  >
+                    <option value="">Select a subject</option>
+                    <option value="admission">Admission Enquiry</option>
+                    <option value="general">General Information</option>
+                    <option value="fees">School Fees Information</option>
+                    <option value="facilities">Facilities Tour</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label htmlFor="message" className="block text-sm font-semibold text-gray-900 mb-2">
+                    Message <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={6}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A2463] focus:border-transparent transition-colors resize-none"
+                    placeholder="Tell us about your enquiry..."
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="w-full px-8 py-4 text-lg font-semibold rounded-lg bg-[#f4c430] hover:bg-[#d4a820] text-[#0A2463] transition-colors flex items-center justify-center gap-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  Send Message
+                </button>
+
+                <p className="text-sm text-gray-600 text-center">
+                  We typically respond within 24 hours during business days.
+                </p>
+              </form>
+            </div>
+
+            {/* Google Maps */}
+            <div>
+              <div className="mb-8">
+                <SectionLabel className="mb-4">FIND US</SectionLabel>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                  School Location
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Click on the map to get directions to our campus.
+                </p>
+              </div>
+
+              {/* Map Container */}
+              <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-200 h-[500px] bg-gray-100">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.3850!2d3.1850!3d6.6833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDEnMDAuMCJOIDPCsDExJzA2LjAiRQ!5e0!3m2!1sen!2sng!4v1234567890"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Mhastar Probity College Location"
+                />
+              </div>
+
+              {/* Address Box Below Map */}
+              <div className="mt-6 p-6 bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-xl">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0">
+                    <div className="w-12 h-12 bg-[#0A2463] rounded-lg flex items-center justify-center">
+                      <MapPin className="h-6 w-6 text-white" />
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-2">Our Address</h3>
+                    <p className="text-gray-700 leading-relaxed">
+                      {CONTACT.address}
+                    </p>
+                    <a
+                      href="https://www.google.com/maps/dir/?api=1&destination=Gasline+Bus+Stop+Ijoko+Sango+Ota+Ogun+State+Nigeria"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-4 text-[#0A2463] font-semibold hover:text-[#051733] transition-colors"
+                    >
+                      Get Directions
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* Get In Touch Section */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -244,8 +433,7 @@ export default function ContactPage() {
                   visit, we&apos;re here to help.
                 </p>
                 <p className="text-lg text-gray-800 leading-relaxed">
-                  Contact us via phone or email, or visit our campus to speak
-                  with our admissions team and tour our facilities.
+                  Use the contact form above to send us a message, call us directly, or visit our campus using the map directions.
                 </p>
 
                 <div className="pt-6">
@@ -257,15 +445,6 @@ export default function ContactPage() {
                   </Link>
                 </div>
               </div>
-            </div>
-
-            {/* Future Features Note */}
-            <div className="mt-12 p-6 bg-gray-50 rounded-xl border border-gray-200">
-              <p className="text-sm text-gray-600 text-center">
-                <strong className="text-gray-900">Coming Soon:</strong> Google
-                Maps integration and WhatsApp contact are planned for future
-                updates to make it even easier to find and reach us.
-              </p>
             </div>
           </div>
         </div>
