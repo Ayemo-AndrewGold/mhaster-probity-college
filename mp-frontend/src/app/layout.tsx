@@ -30,6 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <link rel="icon" type="image/webp" href="/images/mp-logo.webp" />
+        <link rel="apple-touch-icon" href="/images/mp-logo.webp" />
       </head>
       <body className="flex min-h-full flex-col">
         <Header />
